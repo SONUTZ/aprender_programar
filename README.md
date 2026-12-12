@@ -19,7 +19,15 @@ npm test
 npm run build
 ```
 
-Luego abre **INICIAR.cmd** o ejecuta `node scripts/serve.mjs`. Para poder recargar sin internet, prepara los recursos desde **Sin conexión** en cada navegador. Subir el código al repositorio no publica automáticamente una página web.
+Luego abre **INICIAR.cmd** o ejecuta `node scripts/serve.mjs`. Para poder recargar sin internet, prepara los recursos desde **Sin conexión** en cada navegador.
+
+### Plataforma publicada
+
+Abre **https://sonutz.github.io/aprender_programar/**. El repositorio es el código fuente; esta dirección es la plataforma compilada.
+
+El flujo `.github/workflows/pages.yml` instala dependencias, descarga y verifica los motores, ejecuta las pruebas y compila antes de publicar `dist`. Cada actualización de `main` vuelve a desplegar la plataforma si las comprobaciones pasan. En **Settings → Pages**, la fuente debe estar configurada como **GitHub Actions**, no como publicación directa de la raíz de `main`. El estado de cada publicación se puede consultar en **Actions**.
+
+En la versión web, prepara también **Sin conexión → Preparar todo sin conexión**. La preparación se guarda en cada navegador; no se comparte con la versión de localhost. La página de GitHub Pages usa HTTPS y no requiere mantener encendido el servidor local.
 
 ## Las tres rutas
 

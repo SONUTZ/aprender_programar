@@ -1,0 +1,6 @@
+/* Keep every navigation option reachable on short laptop screens. */
+.sidebar { overflow-y: auto; scrollbar-width: thin; scrollbar-color: #45645a #142d35; }
+.sidebar > * { flex-shrink: 0; }
+@media (max-height: 760px) {
+  .sidebar-bottom { padding-top: 27px; }
+}

@@ -1,7 +1,7 @@
 export const emptyProgress=()=>({version:1,completed:{},drafts:{},lastLesson:null,activity:[]});
 export function validateBackup(value){
  if(!value||value.version!==1||typeof value.completed!=='object'||!value.completed||typeof value.drafts!=='object'||!value.drafts||!Array.isArray(value.activity))throw Error('El archivo no es una copia de progreso válida.');
- const validId=/^(python|react|sql)-(?:[1-9]|1[0-2])$/;
+ const validId=/^(?:(?:python|react|sql)-(?:[1-9]|1[0-2])|reto-(?:python|sql|react|javascript)-(?:[1-9]|[1-4][0-9]|50))$/;
  if(Object.entries(value.drafts).some(([id,v])=>!validId.test(id)||typeof v!=='string'||v.length>100000))throw Error('La copia contiene ejercicios o código no válidos.');
  if(Object.entries(value.completed).some(([id,v])=>!validId.test(id)||typeof v!=='string'||!Number.isFinite(Date.parse(v))))throw Error('Las fechas de avance no son válidas.');
  if(value.lastLesson!==null&&!validId.test(value.lastLesson))throw Error('La última lección no es válida.');

@@ -102,3 +102,7 @@ La compilación incluye todos los recursos locales y genera el manifiesto de la 
 ## Alcance actual
 
 Primera versión funcional individual. Incluye diseño para móvil, tablet y escritorio, búsqueda de lecciones, filtros por ruta y nivel, pistas, soluciones, descargas y copia/restauración de progreso. Un siguiente desarrollo puede incorporar cuentas, sincronización, más ejercicios con casos aleatorios y evaluación docente. Eso requiere diseño adicional de backend y no forma parte de esta versión.
+# Desafíos y portafolio Full Stack
+
+La sección **Desafíos y calendario** reúne 200 prácticas de Python, SQL, JavaScript y React. En **Proyectos** puedes abrir los 10 planes Full Stack con entregas y criterios de aceptación. Consulta [DESAFIOS.md](DESAFIOS.md) para el recorrido y los comandos.
+

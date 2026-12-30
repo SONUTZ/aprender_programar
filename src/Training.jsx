@@ -9,8 +9,8 @@ import {makePreview} from './react-engine.js';
 
 const names={python:'Python',sql:'SQL',javascript:'JavaScript',react:'React'};
 const dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
-export function Training({progress,go,openCalendar=false}){
- const [track,setTrack]=useState('todos'),[level,setLevel]=useState('Todos'),[month,setMonth]=useState(()=>new Date(new Date().getFullYear(),new Date().getMonth(),1)),[selected,setSelected]=useState('');
+export function Training({progress,go,initialTrack='python'}){
+ const [track,setTrack]=useState(Object.hasOwn(names,initialTrack)?initialTrack:'python'),[level,setLevel]=useState('Todos'),[month,setMonth]=useState(()=>new Date(new Date().getFullYear(),new Date().getMonth(),1)),[selected,setSelected]=useState('');
  const today=dateKey(new Date()), year=month.getFullYear(), m=month.getMonth();
  const count=new Date(year,m+1,0).getDate(), offset=(month.getDay()+6)%7;
  const list=challenges.filter(c=>(track==='todos'||c.track===track)&&(level==='Todos'||c.level===level));
@@ -18,14 +18,15 @@ export function Training({progress,go,openCalendar=false}){
  const completions=Object.entries(progress.completed).filter(([id])=>getChallenge(id));
  const doneDates=new Set(completions.map(([,d])=>dateKey(new Date(d))));
  return <><div className="page-heading"><div><p className="eyebrow">PRÁCTICA DIARIA</p><h1>Desafíos de programación</h1><p>Resuelve retos, ejecuta ejemplos y comprueba tu solución.</p></div></div>
- <div className="filters training-filters"><label>Lenguaje <select value={track} onChange={e=>setTrack(e.target.value)}><option value="todos">Todos</option>{Object.entries(names).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label><label>Nivel <select value={level} onChange={e=>setLevel(e.target.value)}>{['Todos','Inicial','Intermedio','Avanzado'].map(x=><option key={x}>{x}</option>)}</select></label></div>
- <section className="panel training-calendar"><div className="section-heading"><h2>Calendario de entrenamiento</h2><div className="button-row"><button className="btn secondary" onClick={()=>setMonth(new Date(year,m-1,1))}>Anterior</button><button className="btn secondary" onClick={()=>setMonth(new Date())}>Hoy</button><button className="btn secondary" onClick={()=>setMonth(new Date(year,m+1,1))}>Siguiente</button></div></div>
+ <div className="training-tabs">{Object.entries(names).map(([k,v])=><button key={k} className={'btn '+(track===k?'primary':'secondary')} onClick={()=>setTrack(k)}>{v} · {challenges.filter(c=>c.track===k).length}</button>)}<button className={'btn '+(track==='todos'?'primary':'secondary')} onClick={()=>setTrack('todos')}>Todos</button></div>
+ <div className="filters training-filters"><label>Nivel <select value={level} onChange={e=>setLevel(e.target.value)}>{['Todos','Inicial','Intermedio','Avanzado'].map(x=><option key={x}>{x}</option>)}</select></label></div>
+ <details className="panel training-calendar"><summary>Calendario de entrenamiento</summary><div className="section-heading"><h2>Entrenamiento mensual</h2><div className="button-row"><button className="btn secondary" onClick={()=>setMonth(new Date(year,m-1,1))}>Anterior</button><button className="btn secondary" onClick={()=>setMonth(new Date())}>Hoy</button><button className="btn secondary" onClick={()=>setMonth(new Date(year,m+1,1))}>Siguiente</button></div></div>
  <p className="eyebrow">{month.toLocaleDateString('es',{month:'long',year:'numeric'})}</p>
  <div className="calendar-grid">{['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'].map(d=><strong key={d}>{d}</strong>)}
  {Array.from({length:offset},(_,i)=><span key={'empty'+i}/>)}{Array.from({length:count},(_,i)=>{const day=i+1,key=dateKey(new Date(year,m,day)),c=schedule(day);return <button key={key} className={'calendar-day '+(key===today?'today':'')} onClick={()=>setSelected(key)}><b>{day}</b><small>{names[c.track]}</small>{doneDates.has(key)&&<span>✓</span>}</button>;})}</div>
  {selected&&<div className="tip"><p>{selected} · {schedule(Number(selected.slice(-2))).title}</p><button className="btn primary" onClick={()=>go('desafio/'+schedule(Number(selected.slice(-2))).id)}>Abrir reto del día</button></div>}
- <p className="fine-print">Cada día propone un reto. La marca indica que completaste algún desafío ese día. Puedes practicar cualquier reto del banco.</p></section>
- <div className="section-heading"><h2>Banco de desafíos</h2><span>{completions.length} completados</span></div>
+ <p className="fine-print">Cada día propone un reto. La marca indica que completaste algún desafío ese día. Puedes practicar cualquier reto del banco.</p></details>
+ <div className="section-heading"><h2>Banco de desafíos · {list.length}</h2><span>{completions.length} completados</span></div>
  <div className="lesson-list">{list.map(c=><button className="lesson-row challenge-row" key={c.id} onClick={()=>go('desafio/'+c.id)}><span className="tiny-label">{String(c.n).padStart(2,'0')}</span><div><strong>{c.title}</strong><small>{names[c.track]} · {c.level}</small></div><span>{progress.completed[c.id]?'✓ Completado':'Abrir →'}</span></button>)}</div></>;
 }
 export function ChallengeLab({id,progress,onDraft,onComplete,go}){

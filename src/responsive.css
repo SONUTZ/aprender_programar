@@ -16,3 +16,6 @@
 .challenge-row>div{flex:1}
 .milestone{display:flex;align-items:center;gap:8px;padding:10px 0}
 @media(max-width:600px){.calendar-grid{gap:3px}.calendar-day{padding:5px;min-height:48px}.calendar-day small{font-size:9px}.training-calendar .section-heading{flex-wrap:wrap}}
+
+.training-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.challenge-entry{margin-bottom:22px}

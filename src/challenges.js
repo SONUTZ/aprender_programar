@@ -167,7 +167,7 @@ const queries=[
  ['Última venta por cliente','Lista cliente_id y última fecha como ultima.','SELECT cliente_id,MAX(fecha) AS ultima FROM ventas GROUP BY cliente_id ORDER BY cliente_id'],
  ['Productos vendidos distintos','Lista nombre y número de productos distintos comprados como distintos para cada cliente.','SELECT c.nombre,COUNT(DISTINCT v.producto_id) AS distintos FROM clientes c LEFT JOIN ventas v ON v.cliente_id=c.id GROUP BY c.id,c.nombre ORDER BY c.id']
 ];
-export const sqlChallenges=queries.map(([title,description,solution],i)=>({
+export const sqlChallenges=queries.slice(0,50).map(([title,description,solution],i)=>({
  id:'reto-sql-'+(i+1),track:'sql',n:i+1,title,description,solution,
  level:i<15?'Inicial':i<32?'Intermedio':'Avanzado',
  starter:'-- Escribe tu consulta aquí\n',checks:solution,
